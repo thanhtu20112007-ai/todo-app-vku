@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TodoApp – Đăng nhập</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link href="sty.css" rel="stylesheet" />
+</head>
+
+<body class="auth-body">
+    <div class="auth-wrapper">
+        <div class="text-center mb-4">
+            <div class="logo-icon mb-2">
+                <span>☑️</span>
+            </div>
+            <h1 class="brand-name">TodoApp</h1>
+            <p class="text-muted small">Quản lý công việc đơn giản</p>
+        </div>
+
+        <div class="auth-card">
+            <ul class="nav-pills mb-4" id="authTab">
+                <li class="nav-item">
+                    <button class="nav-link active" id="btn-login-tab" onclick="showTab('login')">Đăng nhập</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="btn-register-tab" onclick="showTab('register')">Đăng ký</button>
+                </li>
+            </ul>
+
+            <div id="alert-box" class="alert d-none" role="alert"></div>
+
+            <div id="form-login">
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text">📧</span>
+                        <input type="email" id="login-email" class="form-control" placeholder="vui lòng nhập email" onkeydown="if(event.key==='Enter') document.getElementById('login-password').focus()" />
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Mật khẩu</label>
+                    <div class="input-group">
+                        <span class="input-group-text">🔒</span>
+                        <input type="password" id="login-password" class="form-control" placeholder="vui lòng nhập mật khẩu" onkeydown="if(event.key==='Enter') handleLogin()" />
+                    </div>
+                </div>
+                <button class="btn btn-primary w-100 btn-lg font-weight-bold" onclick="handleLogin()">
+                    ➡️ Đăng nhập
+                </button>
+            </div>
+
+            <div id="form-register" class="d-none">
+                <div class="mb-3">
+                    <label class="form-label">Họ tên</label>
+                    <div class="input-group">
+                        <span class="input-group-text">👤</span>
+                        <input type="text" id="reg-name" class="form-control" placeholder="Nguyễn Văn A" onkeydown="if(event.key==='Enter') document.getElementById('reg-email').focus()" />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text">📧</span>
+                        <input type="email" id="reg-email" class="form-control" placeholder="ban@email.com" onkeydown="if(event.key==='Enter') document.getElementById('reg-password').focus()" />
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Mật khẩu</label>
+                    <div class="input-group">
+                        <span class="input-group-text">🔒</span>
+                        <input type="password" id="reg-password" class="form-control" placeholder="Ít nhất 6 ký tự" onkeydown="if(event.key==='Enter') handleRegister()" />
+                    </div>
+                </div>
+                <button class="btn btn-success w-100 btn-lg font-weight-bold" onclick="handleRegister()">
+                    ➕ Tạo tài khoản
+                </button>
+            </div>
+        </div>
+
+        <p class="text-center text-muted small mt-3">
+            Dữ liệu được lưu ngay trên trình duyệt của bạn 🔒
+        </p>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

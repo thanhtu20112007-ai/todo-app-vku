@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TodoApp – Trang chính</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link href="sty.css" rel="stylesheet" />
+</head>
+
+<body class="app-body">
+
+    <nav class="app-navbar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand" href="#">
+                <span>☑️</span>
+                <span class="font-weight-extrabold">TodoApp</span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2">
+                <span class="user-greeting d-none-mobile">👋 Xin chào, <strong id="display-name">...</strong></span>
+                <span class="user-greeting d-inline-mobile"><strong id="display-name-mobile">...</strong></span>
+                <button class="btn btn-outline-danger btn-sm font-weight-semibold" onclick="handleLogout()">
+                    <span>🚪</span>
+                    <span class="d-none-mobile">Đăng xuất</span>
+                    <span class="d-inline-mobile">Out</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row">
+            <div class="col">
+
+                <div class="gamification-card mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2 font-weight-bold">
+                        <div class="level-badge">⭐ Cấp độ <span id="user-level">1</span></div>
+                        <div class="exp-text text-muted small"><span id="user-exp">0</span></div>
+                    </div>
+                    <div class="progress-bg">
+                        <div id="exp-bar" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="font-weight-extrabold mb-0">Nhiệm vụ của tôi</h2>
+                        <p class="text-muted small mb-0" id="todo-summary">Đang tải...</p>
+                    </div>
+                    <span class="badge-count" id="todo-count">0</span>
+                </div>
+
+             <div class="add-card mb-4">
+                    <div class="input-group mb-2">
+                        <input type="text" id="todo-input" class="form-control" placeholder="Nhập nhiệm vụ mới..." onkeydown="if(event.key==='Enter') addTodo()" />
+                    </div>
+                    
+                    <div class="d-flex gap-2" style="flex-wrap: wrap;">
+                        <input type="date" id="todo-date" class="form-control" title="Ngày đến hạn" style="flex: 1; min-width: 120px;" />
+                        
+                        <div class="d-flex" style="flex: 1.5; min-width: 180px;">
+                            <input type="number" id="todo-time" class="form-control" placeholder="Dự tính" title="Thời gian" min="1" style="border-top-right-radius: 0; border-bottom-right-radius: 0; border-right: none; width: 60%;" />
+                            <select id="todo-time-unit" class="form-control text-muted" style="border-top-left-radius: 0; border-bottom-left-radius: 0; width: 40%; padding-left: 5px;">
+                                <option value="phút" selected>Phút</option>
+                                <option value="giờ">Giờ</option>
+                                <option value="ngày">Ngày</option>
+                                <option value="tuần">Tuần</option>
+                                <option value="tháng">Tháng</option>
+                                <option value="năm">Năm</option>
+                            </select>
+                        </div>
+                        
+                        <select id="todo-priority" class="form-control text-muted" title="Độ ưu tiên" style="flex: 1; min-width: 130px;">
+                            <option value="high">🔴 Khẩn cấp</option>
+                            <option value="medium" selected>🟡 Bình thường</option>
+                            <option value="low">🟢 Thong thả</option>
+                        </select>
+                        
+                        <button class="btn btn-primary font-weight-bold" onclick="addTodo()">
+                            <span>➕</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mb-3">
+                    <button class="btn btn-filter active" id="filter-all" onclick="setFilter('all')">Tất cả</button>
+                    <button class="btn btn-filter" id="filter-active" onclick="setFilter('active')">Chưa xong</button>
+                    <button class="btn btn-filter" id="filter-done" onclick="setFilter('done')">Đã xong</button>
+                </div>
+
+                <div id="todo-list">
+                    </div>
+
+                <div id="empty-state" class="empty-state d-none">
+                    <span style="font-size: 3rem; display: block; margin-bottom: 1rem;">📋</span>
+                    <p class="text-muted">Không có nhiệm vụ nào. Thêm ngay!</p>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <label class="text-muted small mb-0 d-flex align-items-center gap-2" style="cursor: pointer;">
+                        <input type="checkbox" id="selectAll" onchange="toggleSelectAll()"> Chọn tất cả
+                    </label>
+                    <button class="btn btn-link text-danger small font-weight-bold" onclick="deleteSelected()" style="text-decoration: none;">
+                        <span>🗑️</span> Xóa các nhiệm vụ đã chọn
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
